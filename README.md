@@ -17,12 +17,19 @@ Apps join the external Docker network `sir_edge` with fixed aliases. They do **n
 ```bash
 cd ~/sir-edge
 cp .env.example .env   # edit domains + CADDY_EMAIL
-bash scripts/up.sh     # git pull, cria sir_edge se faltar, up -d
+bash scripts/env/prod-vps.sh
 
-# then each app (see their docs):
+# then each app:
 #   ~/sir-relay  → bash scripts/env/prod-vps.sh
 #   ~/sir-learn  → bash scripts/env/prod-vps.sh
 ```
+
+| Script | Role |
+| --- | --- |
+| `scripts/env/prod-vps.sh` | git pull + up -d |
+| `scripts/env/reload.sh` | recreate Caddy after Caddyfile / `.env` change |
+| `scripts/env/logs.sh` | `logs -f caddy` |
+| `scripts/env/down.sh` | stop edge |
 
 ## Layout
 

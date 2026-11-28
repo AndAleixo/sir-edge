@@ -11,31 +11,30 @@ Same Droplet IP for both domains:
 | `app.sirrelay.com`, `@`, `www`, `analytics` | SRelay |
 | `app.sirlearn.com`, `@`, `www`, `analytics` | SLearn |
 
-## 2. Network (once)
-
-```bash
-docker network create sir_edge
-```
-
-## 3. Edge
+## 2. Edge
 
 ```bash
 cd ~/sir-edge   # clone once if missing
 cp .env.example .env
 # set CADDY_EMAIL, RELAY_*, LEARN_*
-bash scripts/up.sh   # git pull + up -d
+bash scripts/env/prod-vps.sh
 ```
 
-## 4. Apps
+Creates `sir_edge` if missing, pulls, `up -d`.
 
-Each product: use `docker-compose.edge.yml` (no app Caddy on 80/443; aliases `sirrelay-*` / `slearn-*` on `sir_edge`).
+## 3. Apps
+
+Each product: `bash scripts/env/prod-vps.sh` (applies `docker-compose.edge.yml`).
 
 Order: postgres/apps first is fine; Caddy returns 502 until upstreams exist, then recovers.
 
-## 5. Updates
+## 4. Day-to-day
 
-```bash
-cd ~/sir-edge && bash scripts/up.sh
-```
+| Script | When |
+| --- | --- |
+| `bash scripts/env/prod-vps.sh` | Deploy / ensure running (git pull + up -d) |
+| `bash scripts/env/reload.sh` | After `Caddyfile` or domain `.env` changes |
+| `bash scripts/env/logs.sh` | Follow Caddy logs |
+| `bash scripts/env/down.sh` | Stop edge (keeps `caddy_data` + `sir_edge`) |
 
-Certificates live in the `sir-edge` volume `caddy_data`. Do not delete it casually.
+Certificates live in the volume `caddy_data`. Do not delete it casually.
