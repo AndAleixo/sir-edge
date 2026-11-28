@@ -17,7 +17,7 @@ Apps join the external Docker network `sir_edge` with fixed aliases. They do **n
 ```bash
 cd ~/sir-edge
 cp .env.example .env   # edit domains + CADDY_EMAIL
-bash scripts/up.sh     # git pull, cria sir_edge se faltar, up -d, logs -f
+bash scripts/up.sh     # git pull, cria sir_edge se faltar, up -d
 
 # then each app with its edge compose (see their docs):
 #   ~/sir-relay  → SHARED_WITH_EDGE=1 bash scripts/env/prod-vps.sh

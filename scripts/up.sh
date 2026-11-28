@@ -26,4 +26,5 @@ docker network inspect sir_edge >/dev/null 2>&1 || docker network create sir_edg
 
 echo "→ docker compose up -d"
 docker compose up -d
-docker compose logs -f caddy
+docker compose ps
+echo "→ done · logs: docker compose logs -f caddy"

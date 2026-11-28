@@ -23,7 +23,7 @@ docker network create sir_edge
 cd ~/sir-edge   # clone once if missing
 cp .env.example .env
 # set CADDY_EMAIL, RELAY_*, LEARN_*
-bash scripts/up.sh   # git pull + up -d + logs -f
+bash scripts/up.sh   # git pull + up -d
 ```
 
 ## 4. Apps
