@@ -20,12 +20,10 @@ docker network create sir_edge
 ## 3. Edge
 
 ```bash
-cd ~/sir-edge
-git pull   # or clone
+cd ~/sir-edge   # clone once if missing
 cp .env.example .env
 # set CADDY_EMAIL, RELAY_*, LEARN_*
-docker compose up -d
-docker compose logs -f caddy
+bash scripts/up.sh   # git pull + up -d + logs -f
 ```
 
 ## 4. Apps
@@ -37,7 +35,7 @@ Order: postgres/apps first is fine; Caddy returns 502 until upstreams exist, the
 ## 5. Updates
 
 ```bash
-cd ~/sir-edge && git pull && docker compose up -d
+cd ~/sir-edge && bash scripts/up.sh
 ```
 
 Certificates live in the `sir-edge` volume `caddy_data`. Do not delete it casually.

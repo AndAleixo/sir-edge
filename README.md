@@ -15,16 +15,13 @@ Apps join the external Docker network `sir_edge` with fixed aliases. They do **n
 ## Quick start (Droplet)
 
 ```bash
-# once
-docker network create sir_edge
-
 cd ~/sir-edge
 cp .env.example .env   # edit domains + CADDY_EMAIL
-docker compose up -d
+bash scripts/up.sh     # git pull, cria sir_edge se faltar, up -d, logs -f
 
 # then each app with its edge compose (see their docs):
-#   ~/sir-relay  → docker compose -f docker-compose.yml -f docker-compose.edge.yml up -d
-#   ~/slearn     → SHARED_WITH_EDGE=1 bash scripts/env/prod-vps.sh
+#   ~/sir-relay  → SHARED_WITH_EDGE=1 bash scripts/env/prod-vps.sh
+#   ~/sir-learn  → SHARED_WITH_EDGE=1 bash scripts/env/prod-vps.sh
 ```
 
 ## Layout
