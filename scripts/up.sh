@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Subir sir-edge (Caddy). Correr na VPS dentro do repo.
+# Reads .env from disk — Compose loads it; no shell exports.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,16 +12,22 @@ if [[ ! -f .env ]]; then
   exit 1
 fi
 
-set -a
-# shellcheck disable=SC1091
-source .env
-set +a
+envfile_require() {
+  local key=$1
+  local line value
+  line="$(grep -E "^${key}=" .env | tail -n1 || true)"
+  value="${line#"${key}="}"
+  if [[ -z "$line" || -z "$value" ]]; then
+    echo "error: set ${key} in .env" >&2
+    exit 1
+  fi
+}
 
-: "${CADDY_EMAIL:?Set CADDY_EMAIL in .env}"
-: "${RELAY_APP_DOMAIN:?Set RELAY_APP_DOMAIN in .env}"
-: "${RELAY_ROOT_DOMAIN:?Set RELAY_ROOT_DOMAIN in .env}"
-: "${LEARN_APP_DOMAIN:?Set LEARN_APP_DOMAIN in .env}"
-: "${LEARN_ROOT_DOMAIN:?Set LEARN_ROOT_DOMAIN in .env}"
+envfile_require CADDY_EMAIL
+envfile_require RELAY_APP_DOMAIN
+envfile_require RELAY_ROOT_DOMAIN
+envfile_require LEARN_APP_DOMAIN
+envfile_require LEARN_ROOT_DOMAIN
 
 docker network inspect sir_edge >/dev/null 2>&1 || docker network create sir_edge
 

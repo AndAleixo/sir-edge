@@ -19,9 +19,9 @@ cd ~/sir-edge
 cp .env.example .env   # edit domains + CADDY_EMAIL
 bash scripts/up.sh     # git pull, cria sir_edge se faltar, up -d
 
-# then each app with its edge compose (see their docs):
-#   ~/sir-relay  → SHARED_WITH_EDGE=1 bash scripts/env/prod-vps.sh
-#   ~/sir-learn  → SHARED_WITH_EDGE=1 bash scripts/env/prod-vps.sh
+# then each app (see their docs):
+#   ~/sir-relay  → bash scripts/env/prod-vps.sh
+#   ~/sir-learn  → bash scripts/env/prod-vps.sh
 ```
 
 ## Layout
