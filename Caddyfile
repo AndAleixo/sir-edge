@@ -1,0 +1,55 @@
+{
+	email {$CADDY_EMAIL}
+}
+
+# ─── SRelay ───────────────────────────────────────────────────────────────────
+
+{$RELAY_APP_DOMAIN} {
+	encode gzip
+
+	handle /script.js {
+		reverse_proxy sirrelay-umami:3000
+	}
+	handle /api/send {
+		reverse_proxy sirrelay-umami:3000
+	}
+
+	handle {
+		reverse_proxy sirrelay-app:3000
+	}
+}
+
+analytics.{$RELAY_ROOT_DOMAIN} {
+	encode gzip
+	reverse_proxy sirrelay-umami:3000
+}
+
+{$RELAY_ROOT_DOMAIN}, www.{$RELAY_ROOT_DOMAIN} {
+	redir https://{$RELAY_APP_DOMAIN}{uri} permanent
+}
+
+# ─── SLearn ───────────────────────────────────────────────────────────────────
+
+{$LEARN_APP_DOMAIN} {
+	encode gzip
+
+	handle /script.js {
+		reverse_proxy slearn-umami:3000
+	}
+	handle /api/send {
+		reverse_proxy slearn-umami:3000
+	}
+
+	handle {
+		reverse_proxy slearn-app:3000
+	}
+}
+
+analytics.{$LEARN_ROOT_DOMAIN} {
+	encode gzip
+	reverse_proxy slearn-umami:3000
+}
+
+{$LEARN_ROOT_DOMAIN}, www.{$LEARN_ROOT_DOMAIN} {
+	redir https://{$LEARN_APP_DOMAIN}{uri} permanent
+}
